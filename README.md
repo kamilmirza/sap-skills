@@ -1,6 +1,6 @@
 # sap-skills
 
-SAP skills for AI agents. The first one is **sap-adobe-form-builder** (plugin `sap-forms`).
+SAP skills for AI agents. The first one is **sap-adobe-form-builder** (plugin `sap-forms-builder`).
 
 ## sap-adobe-form-builder
 
@@ -21,7 +21,7 @@ Not covered: designing the layout in Designer, FormCalc or JavaScript form scrip
 
 ### How it runs
 
-`plugins/sap-forms/skills/sap-adobe-form-builder/scripts/sfp_steps.py` (Python 3, standard library only) writes the ABAP steps. The layout goes into the ABAP source itself as raw deflate plus base64 with a SHA1 check, so you never upload a file. Pick a route by the tools your agent has:
+`plugins/sap-forms-builder/skills/sap-adobe-form-builder/scripts/sfp_steps.py` (Python 3, standard library only) writes the ABAP steps. The layout goes into the ABAP source itself as raw deflate plus base64 with a SHA1 check, so you never upload a file. Pick a route by the tools your agent has:
 
 - an `execute_abap`-style tool runs each step as one call, or
 - `--report NAME` writes each step as a `$TMP` report that you deploy and run as a background job (or in SA38).
@@ -34,14 +34,14 @@ The steps write only to `$TMP`, or to the package and workbench request you name
 
 ```
 /plugin marketplace add kamilmirza/sap-skills
-/plugin install sap-forms@kamilmirza-sap
+/plugin install sap-forms-builder@kamilmirza-sap
 ```
 
-**Claude Code** (as a plain skill): copy `plugins/sap-forms/skills/sap-adobe-form-builder` into `~/.claude/skills/`.
+**Claude Code** (as a plain skill): copy `plugins/sap-forms-builder/skills/sap-adobe-form-builder` into `~/.claude/skills/`.
 
 **Claude.ai**: download `sap-adobe-form-builder.zip` from the latest release and upload it in Claude.ai's skill settings.
 
-**Other agents**: point the agent at `plugins/sap-forms/skills/sap-adobe-form-builder/SKILL.md`.
+**Other agents**: point the agent at `plugins/sap-forms-builder/skills/sap-adobe-form-builder/SKILL.md`.
 
 ### Requirements
 

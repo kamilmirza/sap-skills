@@ -1,5 +1,5 @@
 {
-  "name": "sap-forms",
+  "name": "sap-forms-builder",
   "version": "1.0.0",
   "description": "Build, change, upload and test SAP Adobe forms (SFP interface, form, XDP layout) by API without the SFP screens, with an ADS render as the acceptance check.",
   "author": {
