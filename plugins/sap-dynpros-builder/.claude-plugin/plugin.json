@@ -1,0 +1,22 @@
+{
+  "name": "sap-dynpros-builder",
+  "version": "1.0.0",
+  "description": "Build classic SAP GUI screens (dynpros) and GUI statuses from a Python description: SE51 upload files, flow logic checks, a preview, and an ABAP report that installs them without SE51 or SE41.",
+  "author": {
+    "name": "Kamil Mirza",
+    "url": "https://github.com/kamilmirza"
+  },
+  "homepage": "https://github.com/kamilmirza/sap-skills",
+  "repository": "https://github.com/kamilmirza/sap-skills",
+  "license": "MIT",
+  "keywords": [
+    "sap",
+    "abap",
+    "dynpro",
+    "screen-painter",
+    "se51",
+    "module-pool",
+    "gui-status",
+    "table-control"
+  ]
+}

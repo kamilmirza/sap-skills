@@ -1,6 +1,9 @@
 # sap-skills
 
-SAP skills for AI agents. The first one is **sap-adobe-form-builder** (plugin `sap-forms-builder`).
+SAP skills for AI agents:
+
+- **sap-adobe-form-builder** (plugin `sap-forms-builder`): SAP Adobe forms through the SFP API
+- **sap-dynpro-builder** (plugin `sap-dynpros-builder`): classic SAP GUI screens (dynpros) and GUI statuses
 
 ## sap-adobe-form-builder
 
@@ -51,9 +54,58 @@ The steps write only to `$TMP`, or to the package and workbench request you name
 
 Tested on S/4HANA 2023 on-premise.
 
+## sap-dynpro-builder
+
+An agent skill that builds classic SAP GUI screens (dynpros) without drawing them in the Screen Painter. You describe each screen in a short Python script; the skill writes the SE51 upload files with the exact rows SAP uses, checks them against the program, draws a preview, and writes an ABAP report that installs the screens and GUI statuses without SE51 or SE41.
+
+### What it covers
+
+- Module pools, `CALL SCREEN` screens, popups and dialog boxes, subscreens, tabstrips, table controls, step loops, splitters, ALV grids and trees in a screen
+- Screens for a program that exists already, and screen exits (customer subscreens in standard transactions)
+- GUI statuses and titles without SE41, or SAP's standard status where it fits
+- Manual upload in SE51 for users without SAP GUI scripting or the Web GUI
+- Field rules that are easy to get wrong: upper and lower case from the data element, cursor position, F4 help headings, required fields and exit functions
+- A symptoms table for screens that lose input, jump with the cursor, turn text into capitals or show an empty control
+
+Not covered: Fiori, Web Dynpro, and plain selection screens.
+
+### How it runs
+
+`plugins/sap-dynpros-builder/skills/sap-dynpro-builder/scripts/` (Python 3, standard library only):
+
+- `build.py` (written per program) uses `screen_file.py` to write one SE51 file per screen
+- `check.py` checks the screen files against the ABAP program (modules, fields, OK code, statuses)
+- `preview.py` draws each screen as SVG, or PNG when Chrome or Edge is installed
+- `installer.py` runs the check, then writes `<program>_ins.abap`: run it once in SAP and it creates the screens and GUI statuses
+
+The installer writes only to `$TMP`, or to the package and request you name. It never changes an existing screen, status or title unless you name it with `--replace`, and it skips any that someone has open for change. Use it on development or sandbox systems only.
+
+### Install
+
+**Claude Code** (as a plugin):
+
+```
+/plugin marketplace add kamilmirza/sap-skills
+/plugin install sap-dynpros-builder@kamilmirza-sap
+```
+
+**Claude Code** (as a plain skill): copy `plugins/sap-dynpros-builder/skills/sap-dynpro-builder` into `~/.claude/skills/`.
+
+**Claude.ai**: download `sap-dynpro-builder.zip` from the latest release and upload it in Claude.ai's skill settings.
+
+**Other agents**: point the agent at `plugins/sap-dynpros-builder/skills/sap-dynpro-builder/SKILL.md`.
+
+### Requirements
+
+- An SAP system where your user may create programs
+- Python 3 on the machine that runs the agent
+- Optional: a tool that reaches SAP (an ADT-based MCP server, SAP GUI scripting or the Web GUI). Without one, the skill hands you the files and the steps.
+
+Tested on SAP_BASIS 758 (S/4HANA 2023) and 755 (S/4HANA 2020), in SAP GUI for Windows and the Web GUI.
+
 ## Credits
 
-The ADS version check, the whole-form XML backup and restore, and the lock and XLIFF notes follow the SFPF and SFPI object handlers of [abapGit](https://github.com/abapGit/abapGit) (MIT licence).
+The ADS version check, the whole-form XML backup and restore, and the lock and XLIFF notes follow the SFPF and SFPI object handlers of [abapGit](https://github.com/abapGit/abapGit) (MIT licence). The installer's lock check of sap-dynpro-builder follows abapGit's program handler.
 
 ## Licence
 

@@ -1,0 +1,93 @@
+{
+ "program": "ZDYNPRO_EXAMPLE",
+ "functions": {
+  "BACK": {
+   "text": "Back",
+   "type": "E",
+   "icon": "",
+   "info": ""
+  },
+  "EXIT": {
+   "text": "Exit",
+   "type": "E",
+   "icon": "",
+   "info": ""
+  },
+  "CANCEL": {
+   "text": "Cancel",
+   "type": "E",
+   "icon": "ICON_CANCEL",
+   "info": ""
+  },
+  "SAVE": {
+   "text": "Save",
+   "type": "",
+   "icon": "ICON_SYSTEM_SAVE",
+   "info": ""
+  },
+  "RELEASE": {
+   "text": "Release",
+   "type": "",
+   "icon": "ICON_RELEASE",
+   "info": ""
+  },
+  "OK": {
+   "text": "Continue",
+   "type": "",
+   "icon": "ICON_OKAY",
+   "info": ""
+  }
+ },
+ "statuses": [
+  {
+   "name": "MAIN",
+   "kind": "screen",
+   "keys": {
+    "03": "BACK",
+    "11": "SAVE",
+    "12": "CANCEL",
+    "15": "EXIT",
+    "05": "RELEASE"
+   },
+   "toolbar": [
+    "RELEASE"
+   ],
+   "menus": [
+    [
+     "Order",
+     [
+      "SAVE",
+      "RELEASE",
+      "-",
+      "EXIT"
+     ]
+    ],
+    [
+     "Goto",
+     [
+      "BACK",
+      "CANCEL"
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "POPUP",
+   "kind": "dialog",
+   "keys": {
+    "00": "OK",
+    "12": "CANCEL"
+   },
+   "toolbar": [
+    "OK",
+    "CANCEL"
+   ],
+   "menus": []
+  }
+ ],
+ "titles": {
+  "MAIN": "Order &1",
+  "POPUP": "Release order"
+ },
+ "copies": []
+}
